@@ -21,14 +21,14 @@ func SolveOne(in string) any {
 	dist := 0
 
 	for _, b := range in {
-		offset := dist % 6 // gives current position in the pattern
+		offset := dist % len(pattern) // gives current position in the pattern
 		idx := 0
 		// check if current letter is the same as the one we are looking for
 		if rune(pattern[offset]) == b {
-			dist += 6
+			dist += len(pattern)
 			continue
 		}
-		for b != rune(pattern[(offset+idx)%6]) {
+		for b != rune(pattern[(offset+idx)%len(pattern)]) {
 			idx++
 		}
 		dist += idx
