@@ -25,7 +25,8 @@ func SolveOne(in string) any {
 		idx := 0
 		// check if current letter is the same as the one we are looking for
 		if rune(pattern[offset]) == b {
-			idx++
+			dist += 6
+			continue
 		}
 		for b != rune(pattern[(offset+idx)%6]) {
 			idx++
@@ -38,7 +39,7 @@ func SolveOne(in string) any {
 
 func SolveTwo(in string) any {
 	// get the points order
-	var defaultPattern string = "oygbvr"
+	const pattern string = "oygbvr"
 
 	m := make(map[rune]int)
 
@@ -47,9 +48,9 @@ func SolveTwo(in string) any {
 	}
 
 	var prog strings.Builder
-	for i := range 6 {
-		idx := len(defaultPattern) - 1 - i
-		letter := defaultPattern[idx]
+	for i := range len(pattern) {
+		idx := len(pattern) - 1 - i
+		letter := pattern[idx]
 
 		n := m[rune(letter)]
 		for range n {
